@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>MITM-SHIELD | Settings</title>
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+    <div class="layout">
+        <div id="sidebarHolder"></div>
+
+        <div class="content">
+            <div id="navbarHolder"></div>
+
+            <div class="topbar">
+                <div class="title">
+                    <h1>Settings</h1>
+                    <p>Configuration, interface tips, and usage notes</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Wireshark / Tshark</h3>
+                <p style="color:var(--muted); line-height:1.6;">
+                    ✅ You are using <b>Windows</b> and your Wi-Fi interface is <b>#5</b>.
+                    <br/><br/> Verify anytime using:
+                    <br/>
+                    <code style="color:var(--text);">tshark -D</code>
+                    <br/><br/> Capture requires permissions → Run PowerShell as <b>Administrator</b> for best results.
+                </p>
+            </div>
+
+            <div class="card" style="margin-top:14px;">
+                <h3>Backend Status</h3>
+                <p style="color:var(--muted); line-height:1.6;">
+                    Your backend should run at:
+                    <br/>
+                    <code style="color:var(--text);">http://127.0.0.1:5000</code>
+                    <br/><br/> Start backend:
+                    <br/>
+                    <code style="color:var(--text);">python run.py</code>
+                </p>
+            </div>
+
+            <div class="card" style="margin-top:14px;">
+                <h3>Recommended Usage</h3>
+                <p style="color:var(--muted); line-height:1.6;">
+                    1) Go to Live Capture<br/> 2) Start Capture (15 seconds)<br/> 3) Check Alerts Page<br/> 4) Check ML Analysis Page<br/> 5) Export summary from Reports<br/>
+                </p>
+            </div>
+
+            <div id="footerHolder"></div>
+        </div>
+    </div>
+
+    <script>
+        fetch("../components/sidebar.html")
+            .then(r => r.text())
+            .then(html => {
+                document.getElementById("sidebarHolder").innerHTML = html;
+                document.getElementById("nav-settings").classList.add("active");
+            });
+
+        fetch("../components/navbar.html")
+            .then(r => r.text())
+            .then(html => document.getElementById("navbarHolder").innerHTML = html);
+
+        fetch("../components/footer.html")
+            .then(r => r.text())
+            .then(html => document.getElementById("footerHolder").innerHTML = html);
+    </script>
+</body>
+
+</html>

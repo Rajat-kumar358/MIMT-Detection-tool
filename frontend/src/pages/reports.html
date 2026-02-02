@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>MITM-SHIELD | Reports</title>
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+    <div class="layout">
+        <div id="sidebarHolder"></div>
+
+        <div class="content">
+            <div class="topbar">
+                <div class="title">
+                    <h1>Reports</h1>
+                    <p>Session summaries and latest alerts for documentation</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Report Summary</h3>
+                <pre id="repOut" style="white-space:pre-wrap;color:var(--muted);"></pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        fetch("../components/sidebar.html")
+            .then(r => r.text())
+            .then(html => {
+                document.getElementById("sidebarHolder").innerHTML = html;
+                document.getElementById("nav-reports").classList.add("active");
+            });
+    </script>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/reports.js"></script>
+</body>
+
+</html>

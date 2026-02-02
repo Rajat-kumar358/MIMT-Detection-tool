@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>MITM-SHIELD | Live Capture</title>
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+    <div class="layout">
+        <div id="sidebarHolder"></div>
+
+        <div class="content">
+            <div class="topbar">
+                <div class="title">
+                    <h1>Live Capture</h1>
+                    <p>Capture packets using Wireshark TShark API (Windows interface #5 Wi-Fi)</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Capture Settings</h3>
+
+                <div class="flex">
+                    <div>
+                        <small>Interface Index</small><br/>
+                        <input id="iface" value="5" class="btn" style="width:140px;" />
+                    </div>
+
+                    <div>
+                        <small>Packet Limit</small><br/>
+                        <input id="limit" value="200" class="btn" style="width:140px;" />
+                    </div>
+
+                    <div>
+                        <small>Duration (sec)</small><br/>
+                        <input id="duration" value="15" class="btn" style="width:140px;" />
+                    </div>
+
+                    <button class="btn primary" onclick="startCapture()">▶ Start Capture</button>
+                </div>
+
+                <div style="margin-top:14px;">
+                    <h3>Output</h3>
+                    <pre id="output" style="white-space:pre-wrap;color:var(--muted);"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        fetch("../components/sidebar.html")
+            .then(r => r.text())
+            .then(html => {
+                document.getElementById("sidebarHolder").innerHTML = html;
+                document.getElementById("nav-capture").classList.add("active");
+            });
+    </script>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/capture.js"></script>
+</body>
+
+</html>

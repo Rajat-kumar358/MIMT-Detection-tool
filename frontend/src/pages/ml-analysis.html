@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>MITM-SHIELD | ML Analysis</title>
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+    <div class="layout">
+        <div id="sidebarHolder"></div>
+
+        <div class="content">
+            <div class="topbar">
+                <div class="title">
+                    <h1>ML Analysis</h1>
+                    <p>Machine Learning anomaly scoring (IsolationForest)</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Prediction History</h3>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Anomaly Score</th>
+                            <th>Label</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="mlBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        fetch("../components/sidebar.html")
+            .then(r => r.text())
+            .then(html => {
+                document.getElementById("sidebarHolder").innerHTML = html;
+                document.getElementById("nav-ml").classList.add("active");
+            });
+    </script>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/ml.js"></script>
+</body>
+
+</html>
