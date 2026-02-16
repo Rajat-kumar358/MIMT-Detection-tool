@@ -13,16 +13,18 @@
         <div id="sidebarHolder"></div>
 
         <div class="content">
+            <div id="navbarHolder"></div>
+
             <div class="topbar">
                 <div class="title">
                     <h1>ML Analysis</h1>
                     <p>Machine Learning anomaly scoring (IsolationForest)</p>
                 </div>
+                <button class="btn ghost" onclick="loadMLHistory()">Refresh</button>
             </div>
 
             <div class="card">
                 <h3>Prediction History</h3>
-
                 <table class="table">
                     <thead>
                         <tr>
@@ -32,10 +34,11 @@
                             <th>Details</th>
                         </tr>
                     </thead>
-
-                    <tbody id="mlBody"></tbody>
+                    <tbody id="mlHistoryBody"></tbody>
                 </table>
             </div>
+
+            <div id="footerHolder"></div>
         </div>
     </div>
 
@@ -46,6 +49,14 @@
                 document.getElementById("sidebarHolder").innerHTML = html;
                 document.getElementById("nav-ml").classList.add("active");
             });
+
+        fetch("../components/navbar.html")
+            .then(r => r.text())
+            .then(html => document.getElementById("navbarHolder").innerHTML = html);
+
+        fetch("../components/footer.html")
+            .then(r => r.text())
+            .then(html => document.getElementById("footerHolder").innerHTML = html);
     </script>
 
     <script src="../js/api.js"></script>

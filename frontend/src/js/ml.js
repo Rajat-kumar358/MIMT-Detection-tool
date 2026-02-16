@@ -1,48 +1,42 @@
-// ML Analysis Page Script
-// Loads ML predictions history from backend
+// ML Analysis Script
+// Loads ML prediction history
 
 async function loadMLHistory() {
-    const res = await apiGet("/ml/history");
+    console.log("✅ Loading ML history...");
 
-    const tbody = document.getElementById("mlBody");
+    var data = await apiGet("/ml/history");
+    console.log("✅ ML History API:", data);
+
+    if (!data || !data.ok) {
+        alert("❌ ML history load failed. Backend not responding.");
+        return;
+    }
+
+    var tbody = document.getElementById("mlHistoryBody");
+    if (!tbody) {
+        console.error("❌ Missing mlHistoryBody in ml-analysis.html");
+        return;
+    }
+
     tbody.innerHTML = "";
 
-    if (!res || !res.ok) {
-        tbody.innerHTML = `
-      <tr>
-        <td colspan="4" style="color:#94a3b8;">
-          ❌ Failed to load ML history. Ensure backend is running.
-        </td>
-      </tr>
-    `;
+    if (!data.history || data.history.length === 0) {
+        tbody.innerHTML =
+            '<tr><td colspan="4" style="color:#94a3b8;">✅ No ML predictions yet. Run Live Capture first.</td></tr>';
         return;
     }
 
-    if (!res.history || res.history.length === 0) {
-        tbody.innerHTML = `
-      <tr>
-        <td colspan="4" style="color:#94a3b8;">
-          ✅ No ML predictions yet. Run Live Capture first.
-        </td>
-      </tr>
-    `;
-        return;
-    }
+    data.history.forEach(function(row) {
+        var tr = document.createElement("tr");
 
-    res.history.forEach((x) => {
-        const risk = (x.anomaly_score ? ? 0).toFixed(2);
-        const badge = x.label === "ANOMALY" ? "high" : "low";
+        tr.innerHTML =
+            "<td>" + (row.timestamp || "-") + "</td>" +
+            "<td>" + ((row.anomaly_score !== undefined && row.anomaly_score !== null) ? Number(row.anomaly_score).toFixed(3) : "0.000") + "</td>" +
+            "<td>" + (row.label || "-") + "</td>" +
+            "<td>" + (row.details || "-") + "</td>";
 
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-      <td>${x.timestamp || "-"}</td>
-      <td>${risk}</td>
-      <td><span class="badge ${badge}">${x.label || "-"}</span></td>
-      <td>${x.details || "-"}</td>
-    `;
         tbody.appendChild(tr);
     });
 }
 
-// Auto-load on page open
 loadMLHistory();

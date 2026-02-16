@@ -1,9 +1,28 @@
 import sqlite3
+import os
 from app.config import Config
 
 
+def _absolute_db_path():
+    """
+    ✅ Fix for Windows:
+    Always use absolute DB path so all routes read/write the SAME database.
+    """
+    # If path is already absolute, return as is
+    if os.path.isabs(Config.DB_PATH):
+        return Config.DB_PATH
+
+    # Make it absolute based on current working directory
+    return os.path.abspath(Config.DB_PATH)
+
+
 def get_connection():
-    conn = sqlite3.connect(Config.DB_PATH)
+    db_path = _absolute_db_path()
+
+    # ✅ Debug print (shows once per request, helps confirm DB location)
+    print(f"✅ SQLite DB in use: {db_path}")
+
+    conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
     return conn
 
@@ -36,8 +55,8 @@ def insert_packet(packet):
             packet.get("src_mac"),
             packet.get("dst_mac"),
             packet.get("protocol"),
-            packet.get("length"),
-            packet.get("info"),
+            int(packet.get("length") or 0),
+            packet.get("info") or "",
         ),
     )
 
@@ -58,8 +77,8 @@ def insert_alert(alert):
             alert.get("timestamp"),
             alert.get("alert_type"),
             alert.get("severity"),
-            alert.get("score"),
-            alert.get("message"),
+            float(alert.get("score") or 0),
+            alert.get("message") or "",
         ),
     )
 
@@ -79,9 +98,9 @@ def insert_session(session):
         (
             session.get("timestamp"),
             session.get("interface_index"),
-            session.get("packet_limit"),
-            session.get("duration_seconds"),
-            session.get("status"),
+            int(session.get("packet_limit") or 0),
+            int(session.get("duration_seconds") or 0),
+            session.get("status") or "UNKNOWN",
         ),
     )
 
@@ -100,9 +119,9 @@ def insert_ml_prediction(pred):
         """,
         (
             pred.get("timestamp"),
-            pred.get("anomaly_score"),
-            pred.get("label"),
-            pred.get("details"),
+            float(pred.get("anomaly_score") or 0),
+            pred.get("label") or "UNKNOWN",
+            pred.get("details") or "",
         ),
     )
 
